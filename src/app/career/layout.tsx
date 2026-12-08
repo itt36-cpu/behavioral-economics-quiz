@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "自分マーケティング診断｜あなたに向いている職業は？",
+  title: "自分マーケティング診断｜自分を知ろう",
   description:
-    "12問の質問に答えるだけで、あなたの強みのタイプと向いている職業、自分の売り込み方がわかる診断アプリです。",
+    "12問の質問に答えるだけで、あなたの性格タイプと強み、その伝え方がわかる自己理解のための診断アプリです。",
 };
 
 export default function CareerLayout({ children }: { children: React.ReactNode }) {

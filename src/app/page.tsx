@@ -24,7 +24,7 @@ export default function Home() {
 
         <p style={{ marginTop: "24px", fontSize: "14px" }}>
           <Link href="/career" style={{ color: "var(--text-muted)", textDecoration: "underline" }}>
-            🧭 自分マーケティング診断（向いている職業がわかる）はこちら
+            🧭 自分マーケティング診断（自分の性格タイプを知ろう）はこちら
           </Link>
         </p>
 

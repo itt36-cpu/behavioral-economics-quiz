@@ -46,7 +46,7 @@ function ResultContent() {
 
   const share = (service: "x" | "line") => {
     const text = encodeURIComponent(
-      `自分マーケティング診断の結果は「${main.name}」でした！${main.catchcopy}。あなたに向いている職業も診断してみませんか？`
+      `自分マーケティング診断の結果は「${main.name}」でした！${main.catchcopy}。あなたも自分のタイプを診断してみませんか？`
     );
     const url = encodeURIComponent(`${window.location.origin}/career`);
     const shareUrl =
@@ -67,6 +67,15 @@ function ResultContent() {
       <p style={{ lineHeight: "1.7", marginBottom: "28px", textAlign: "left" }}>{main.description}</p>
 
       <div style={sectionStyle}>
+        <h2 style={headingStyle}>🪞 あなたの性格</h2>
+        <ul style={listStyle}>
+          {main.personality.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div style={sectionStyle}>
         <h2 style={headingStyle}>💪 あなたの強み</h2>
         <ul style={listStyle}>
           {main.strengths.map((s) => (
@@ -75,8 +84,26 @@ function ResultContent() {
         </ul>
       </div>
 
+      <div style={{ ...sectionStyle, borderLeft: "4px solid var(--primary)" }}>
+        <h2 style={headingStyle}>📣 自分の伝え方（自分マーケティング）</h2>
+        <p style={{ color: "var(--text-muted)", fontSize: "13px", marginBottom: "4px" }}>あなたを一言で表すと</p>
+        <p style={{ fontWeight: "bold", fontSize: "17px", marginBottom: "16px", lineHeight: "1.5", color: "var(--success)" }}>
+          {main.sellingPoint}
+        </p>
+        <p style={{ color: "var(--text-muted)", fontSize: "13px", marginBottom: "4px" }}>強みを伝えるコツ</p>
+        <ul style={{ ...listStyle, marginBottom: "16px" }}>
+          {main.marketingTips.map((tip) => (
+            <li key={tip}>{tip}</li>
+          ))}
+        </ul>
+        <p style={{ color: "var(--text-muted)", fontSize: "13px", marginBottom: "4px" }}>自己紹介の例文</p>
+        <p style={{ lineHeight: "1.7", marginBottom: "16px", fontStyle: "italic" }}>「{main.prExample}」</p>
+        <p style={{ color: "var(--text-muted)", fontSize: "13px", marginBottom: "4px" }}>気をつけたいポイント</p>
+        <p style={{ lineHeight: "1.7" }}>{main.caution}</p>
+      </div>
+
       <div style={sectionStyle}>
-        <h2 style={headingStyle}>💼 向いている職業</h2>
+        <h2 style={headingStyle}>💼 向いている仕事</h2>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
           {main.jobs.map((job) => (
             <span key={job} className="badge" style={{ marginBottom: 0 }}>
@@ -84,24 +111,6 @@ function ResultContent() {
             </span>
           ))}
         </div>
-      </div>
-
-      <div style={{ ...sectionStyle, borderLeft: "4px solid var(--primary)" }}>
-        <h2 style={headingStyle}>📣 自分マーケティング戦略</h2>
-        <p style={{ color: "var(--text-muted)", fontSize: "13px", marginBottom: "4px" }}>あなたの「売り」</p>
-        <p style={{ fontWeight: "bold", fontSize: "17px", marginBottom: "16px", lineHeight: "1.5", color: "var(--success)" }}>
-          {main.sellingPoint}
-        </p>
-        <p style={{ color: "var(--text-muted)", fontSize: "13px", marginBottom: "4px" }}>売り込み方のコツ</p>
-        <ul style={{ ...listStyle, marginBottom: "16px" }}>
-          {main.marketingTips.map((tip) => (
-            <li key={tip}>{tip}</li>
-          ))}
-        </ul>
-        <p style={{ color: "var(--text-muted)", fontSize: "13px", marginBottom: "4px" }}>自己PRの例文</p>
-        <p style={{ lineHeight: "1.7", marginBottom: "16px", fontStyle: "italic" }}>「{main.prExample}」</p>
-        <p style={{ color: "var(--text-muted)", fontSize: "13px", marginBottom: "4px" }}>気をつけたいポイント</p>
-        <p style={{ lineHeight: "1.7" }}>{main.caution}</p>
       </div>
 
       <div style={sectionStyle}>
@@ -130,7 +139,7 @@ function ResultContent() {
             あなたには「{sub.name}」の要素もあります。{sub.strengths[0]}を掛け合わせると、あなただけの強みになります。
           </p>
           <p style={{ color: "var(--text-muted)", fontSize: "14px", lineHeight: "1.6" }}>
-            こんな職業も候補に：{sub.jobs.slice(0, 3).join("、")}
+            こんな仕事も候補に：{sub.jobs.slice(0, 3).join("、")}
           </p>
         </div>
       )}
