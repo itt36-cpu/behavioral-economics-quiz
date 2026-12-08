@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import ProgressBar from "../../../components/ProgressBar";
-import { careerQuestions, calcScores, encodeScores } from "../../../data/career";
+import { careerQuestions, calcScores, encodeScores, SCALE } from "../../../data/career";
+
+const ANALYZING_MS = 1800;
 
 export default function CareerQuizPage() {
   const router = useRouter();
@@ -11,67 +12,79 @@ export default function CareerQuizPage() {
   const [answers, setAnswers] = useState<(number | null)[]>(
     new Array(careerQuestions.length).fill(null)
   );
+  const [analyzing, setAnalyzing] = useState(false);
 
   const total = careerQuestions.length;
-  const currentQuestion = careerQuestions[currentIndex];
-  const currentAnswer = answers[currentIndex];
   const isLast = currentIndex === total - 1;
 
-  const handleSelect = (optionIndex: number) => {
+  const handleSelect = (value: number) => {
     const newAnswers = [...answers];
-    newAnswers[currentIndex] = optionIndex;
+    newAnswers[currentIndex] = value;
     setAnswers(newAnswers);
 
     if (isLast) {
-      router.push(`/career/result?s=${encodeScores(calcScores(newAnswers))}`);
+      setAnalyzing(true);
+      setTimeout(() => {
+        router.push(`/career/result?s=${encodeScores(calcScores(newAnswers))}`);
+      }, ANALYZING_MS);
     } else {
       setCurrentIndex(currentIndex + 1);
     }
   };
 
+  if (analyzing) {
+    return (
+      <main>
+        <section className="cr-card cr-analyzing" role="status">
+          <div className="cr-mascot" aria-hidden="true">🧭</div>
+          <h2>じぶんナビが分析中…</h2>
+          <p className="cr-note">「ふむふむ、なるほどね」</p>
+          <span className="cr-dots" aria-hidden="true">●●●</span>
+        </section>
+      </main>
+    );
+  }
+
   return (
-    <main className="container" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", position: "relative" }}>
-      {currentIndex > 0 && (
-        <button
-          onClick={() => setCurrentIndex(currentIndex - 1)}
-          style={{
-            position: "absolute",
-            top: "10px",
-            left: "20px",
-            color: "var(--text-muted)",
-            fontSize: "14px",
-            fontWeight: "bold",
-            padding: "8px",
-          }}
-        >
-          ← 前の質問に戻る
-        </button>
-      )}
+    <main>
+      <section className="cr-card">
+        <div className="cr-progress">
+          <span style={{ width: `${((currentIndex + 1) / total) * 100}%` }} />
+        </div>
 
-      <div className="card" style={{ width: "100%", marginTop: "30px" }}>
-        <ProgressBar current={currentIndex + 1} total={total} />
+        <div className="cr-qhead">
+          <div className="cr-mascot sm" aria-hidden="true">🧭</div>
+          <div>
+            <p className="cr-qnum">
+              ● {currentIndex + 1} / {total}
+            </p>
+            <h2 className="cr-qtext">{careerQuestions[currentIndex].text}</h2>
+          </div>
+        </div>
 
-        <h2 style={{ fontSize: "20px", fontWeight: "bold", marginBottom: "24px", lineHeight: "1.6" }}>
-          {currentQuestion.question}
-        </h2>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          {currentQuestion.options.map((option, index) => (
+        <div className="cr-opts">
+          {SCALE.map((option, value) => (
             <button
-              key={`${currentIndex}-${index}`}
-              className="option-btn"
-              style={currentAnswer === index ? { borderColor: "var(--primary)" } : undefined}
-              onClick={() => handleSelect(index)}
+              key={`${currentIndex}-${value}`}
+              className={`cr-opt${answers[currentIndex] === value ? " picked" : ""}`}
+              onClick={() => handleSelect(value)}
             >
-              {option.text}
+              <span aria-hidden="true">{option.emoji}</span>
+              <small>{option.label}</small>
             </button>
           ))}
         </div>
 
-        <p style={{ color: "var(--text-muted)", fontSize: "13px", textAlign: "center", marginTop: "8px" }}>
-          正解はありません。直感で一番近いものを選んでください。
-        </p>
-      </div>
+        {currentIndex > 0 && (
+          <button className="cr-back" onClick={() => setCurrentIndex(currentIndex - 1)}>
+            ← ひとつ前に戻る
+          </button>
+        )}
+      </section>
+
+      <p className="cr-note" style={{ textAlign: "center", marginBottom: "18px" }}>
+        正解はないよ。深く考えず、直感でえらんでね。
+      </p>
     </main>
   );
 }

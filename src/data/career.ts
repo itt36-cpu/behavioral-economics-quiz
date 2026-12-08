@@ -18,6 +18,8 @@ export type CareerType = {
   personality: string[];
   strengths: string[];
   jobs: string[];
+  /** jobsの先頭3つそれぞれについて、向いている理由 */
+  jobReasons: string[];
   /** 自分の「売り」を一言で表したもの */
   sellingPoint: string;
   /** 自分の売り込み方のコツ */
@@ -45,6 +47,7 @@ export const careerTypes: Record<TypeKey, CareerType> = {
       "マーケティングリサーチャー",
       "金融アナリスト",
     ],
+    jobReasons: ["数字から答えを見つける力がそのまま活きる", "仕組みを考えて組み立てるのが楽しめる", "「なぜ？」をとことん追いかけられる"],
     sellingPoint: "「なんとなく」を「だからこうする」に変えられる人",
     marketingTips: [
       "やったことは数字で伝える（例：「作業時間を30%減らした」）",
@@ -72,6 +75,7 @@ export const careerTypes: Record<TypeKey, CareerType> = {
       "広告クリエイティブ",
       "ゲーム・Webクリエイター",
     ],
+    jobReasons: ["頭の中のイメージを形にして届けられる", "自分の視点や言葉で伝えられる", "企画から仕上げまで、こだわりを詰めこめる"],
     sellingPoint: "「まだ世の中にないもの」を見える形にできる人",
     marketingTips: [
       "言葉で説明するより、作ったものを実際に見せる",
@@ -99,6 +103,7 @@ export const careerTypes: Record<TypeKey, CareerType> = {
       "講師・インストラクター",
       "イベントプランナー",
     ],
+    jobReasons: ["人と会って話すほど力が出る", "魅力をわかりやすく伝える力が活きる", "人と人をつなぐ役まわりがぴったり"],
     sellingPoint: "難しいことをやさしく伝え、人を巻き込める人",
     marketingTips: [
       "面接や商談など「直接会う場」が最大の武器。会う機会を増やす",
@@ -126,6 +131,7 @@ export const careerTypes: Record<TypeKey, CareerType> = {
       "営業マネージャー",
       "プロデューサー",
     ],
+    jobReasons: ["自分で決めて動ける環境で燃える", "新しいことに挑戦し続けられる", "チームをまとめてゴールまで引っぱれる"],
     sellingPoint: "決めて、動いて、最後までやり切る人",
     marketingTips: [
       "「自分で決めて、どんな結果を出したか」をセットで話す",
@@ -153,6 +159,7 @@ export const careerTypes: Record<TypeKey, CareerType> = {
       "秘書・アシスタント",
       "キャリアアドバイザー",
     ],
+    jobReasons: ["目の前の人に寄り添う力がそのまま活きる", "じっくり話を聞く力が強みになる", "相手の成長を近くで支えられる"],
     sellingPoint: "「この人がいると安心」と思われる人",
     marketingTips: [
       "「誰の、どんな困りごとを、どう助けたか」をエピソードで語る",
@@ -180,6 +187,7 @@ export const careerTypes: Record<TypeKey, CareerType> = {
       "法務",
       "インフラ・運用エンジニア",
     ],
+    jobReasons: ["正確さとコツコツが一番の武器になる", "みんなが働きやすいよう整える役が合う", "決まったことを着実に進める力が活きる"],
     sellingPoint: "任された仕事を、期限通りに確実に仕上げる人",
     marketingTips: [
       "「無遅刻・ミスゼロ・○年継続」など、積み重ねた事実が最強のアピール",
@@ -194,131 +202,44 @@ export const careerTypes: Record<TypeKey, CareerType> = {
 };
 
 export type CareerQuestion = {
-  question: string;
-  options: { text: string; type: TypeKey }[];
+  text: string;
+  type: TypeKey;
 };
 
-// 各タイプが全12問中ちょうど8問に登場するように選択肢を配分している
+// 各タイプ2問ずつ。同じタイプが続かないように並べている
 export const careerQuestions: CareerQuestion[] = [
-  {
-    question: "チームで新しいプロジェクトが始まりました。あなたが自然と担う役割は？",
-    options: [
-      { text: "メンバーの間に入って話をつなぎ、場を盛り上げる", type: "communicator" },
-      { text: "方向性を決めて、みんなを引っ張る", type: "leader" },
-      { text: "困っている人に気づいてフォローする", type: "supporter" },
-      { text: "スケジュールやタスクを整理して管理する", type: "organizer" },
-    ],
-  },
-  {
-    question: "予定のない休日。一番しっくりくる過ごし方は？",
-    options: [
-      { text: "気になったテーマをとことん調べる", type: "analyst" },
-      { text: "絵・文章・動画など、何かを作る", type: "creator" },
-      { text: "家族や友人の用事や相談に付き合う", type: "supporter" },
-      { text: "部屋の片付けや来週の準備を済ませる", type: "organizer" },
-    ],
-  },
-  {
-    question: "言われて一番うれしい褒め言葉は？",
-    options: [
-      { text: "「分析が鋭いね」", type: "analyst" },
-      { text: "「発想がおもしろいね」", type: "creator" },
-      { text: "「話がわかりやすいね」", type: "communicator" },
-      { text: "「頼りになるね、任せたい」", type: "leader" },
-    ],
-  },
-  {
-    question: "仕事や活動で、一番やりがいを感じる瞬間は？",
-    options: [
-      { text: "自分のアイデアが形になったとき", type: "creator" },
-      { text: "高い目標を達成したとき", type: "leader" },
-      { text: "「ありがとう」と言われたとき", type: "supporter" },
-      { text: "ミスなく完璧にやり遂げたとき", type: "organizer" },
-    ],
-  },
-  {
-    question: "予想外のトラブルが発生！あなたが最初にとる行動は？",
-    options: [
-      { text: "原因をデータや事実から突き止める", type: "analyst" },
-      { text: "関係者にすぐ連絡して状況を共有する", type: "communicator" },
-      { text: "その場で決断して、対処を指示する", type: "leader" },
-      { text: "手順やマニュアルを確認して確実に対応する", type: "organizer" },
-    ],
-  },
-  {
-    question: "友人からよく言われるのはどれ？",
-    options: [
-      { text: "冷静で物知り", type: "analyst" },
-      { text: "個性的でセンスがある", type: "creator" },
-      { text: "話しやすくて顔が広い", type: "communicator" },
-      { text: "優しくて聞き上手", type: "supporter" },
-    ],
-  },
-  {
-    question: "文化祭やイベントの準備。やりたい係は？",
-    options: [
-      { text: "ポスターや装飾のデザイン", type: "creator" },
-      { text: "司会や呼び込み", type: "communicator" },
-      { text: "裏方でみんなのサポート", type: "supporter" },
-      { text: "会計や備品の管理", type: "organizer" },
-    ],
-  },
-  {
-    question: "新しいことを学ぶとき、あなたのスタイルは？",
-    options: [
-      { text: "本や資料を読んで、仕組みから理解する", type: "analyst" },
-      { text: "詳しい人に聞いたり、仲間と話しながら学ぶ", type: "communicator" },
-      { text: "まずやってみて、失敗しながら覚える", type: "leader" },
-      { text: "誰かに教えてあげられるように、丁寧に学ぶ", type: "supporter" },
-    ],
-  },
-  {
-    question: "理想の働き方に一番近いのは？",
-    options: [
-      { text: "専門性を深めて、その道のプロになる", type: "analyst" },
-      { text: "自由な環境で、自分の作品や企画を生み出す", type: "creator" },
-      { text: "裁量を持って、事業やチームを大きくする", type: "leader" },
-      { text: "安定した環境で、着実に長く働く", type: "organizer" },
-    ],
-  },
-  {
-    question: "会議でのあなたは、どの役回りが多い？",
-    options: [
-      { text: "誰も思いつかないような案を出す", type: "creator" },
-      { text: "全員の意見を引き出してまとめる", type: "communicator" },
-      { text: "結論を出して、次のアクションを決める", type: "leader" },
-      { text: "議事録を取り、決定事項を整理する", type: "organizer" },
-    ],
-  },
-  {
-    question: "大きな買い物をするとき、あなたの決め方は？",
-    options: [
-      { text: "スペックやレビューを徹底的に比較する", type: "analyst" },
-      { text: "店員さんや友人におすすめを聞く", type: "communicator" },
-      { text: "一緒に使う人や贈る相手が喜ぶかで決める", type: "supporter" },
-      { text: "予算と必要なものを決めて、その通りに買う", type: "organizer" },
-    ],
-  },
-  {
-    question: "10年後、どんな自分になっていたい？",
-    options: [
-      { text: "誰にも負けない知識や技術を持っている", type: "analyst" },
-      { text: "自分の名前で作品やサービスを世に出している", type: "creator" },
-      { text: "大きな組織や事業を率いている", type: "leader" },
-      { text: "多くの人に信頼され、感謝されている", type: "supporter" },
-    ],
-  },
+  { text: "「なんでそうなるの？」が気になって、つい調べちゃう", type: "analyst" },
+  { text: "人と同じより、自分なりのやり方を試したくなる", type: "creator" },
+  { text: "初対面の人とも、わりとすぐ話せるほうだ", type: "communicator" },
+  { text: "みんなが迷っていると「じゃあこうしよう」と言いたくなる", type: "leader" },
+  { text: "困っていそうな人がいると、つい声をかけてしまう", type: "supporter" },
+  { text: "予定や持ち物は、前もって準備しておきたい", type: "organizer" },
+  { text: "何かを決めるときは、まず情報を集めて比べたい", type: "analyst" },
+  { text: "絵・文章・動画…何かを作っていると時間を忘れる", type: "creator" },
+  { text: "説明して「わかりやすい！」と言われるとうれしい", type: "communicator" },
+  { text: "目標は、高ければ高いほど燃える", type: "leader" },
+  { text: "ほめられるより「ありがとう」と言われるほうがうれしい", type: "supporter" },
+  { text: "コツコツ続けるのは、わりと得意なほうだ", type: "organizer" },
 ];
 
-/** 各タイプの最大スコア（登場する設問数） */
+/** 5段階の回答。配列のindex（0〜4）がそのまま点数になる */
+export const SCALE = [
+  { emoji: "🙅", label: "ちがう" },
+  { emoji: "🤔", label: "あまり" },
+  { emoji: "😐", label: "どちらとも" },
+  { emoji: "🙂", label: "ややそう" },
+  { emoji: "🙌", label: "そう！" },
+];
+
+/** 各タイプの最大スコア（2問 × 4点） */
 export const MAX_SCORE = 8;
 
-/** 回答（各設問で選んだ選択肢のindex）からタイプ別スコアを集計する */
+/** 回答（各設問で選んだ0〜4の点数）からタイプ別スコアを集計する */
 export function calcScores(answers: (number | null)[]): Record<TypeKey, number> {
   const scores = Object.fromEntries(TYPE_KEYS.map((k) => [k, 0])) as Record<TypeKey, number>;
   answers.forEach((ans, i) => {
-    const option = ans === null ? undefined : careerQuestions[i]?.options[ans];
-    if (option) scores[option.type] += 1;
+    const question = careerQuestions[i];
+    if (question && ans !== null) scores[question.type] += ans;
   });
   return scores;
 }
@@ -332,7 +253,6 @@ export function encodeScores(scores: Record<TypeKey, number>): string {
 export function decodeScores(param: string | null): Record<TypeKey, number> | null {
   if (!param || !new RegExp(`^[0-${MAX_SCORE}]{${TYPE_KEYS.length}}$`).test(param)) return null;
   const values = param.split("").map(Number);
-  if (values.reduce((a, b) => a + b, 0) !== careerQuestions.length) return null;
   return Object.fromEntries(TYPE_KEYS.map((k, i) => [k, values[i]])) as Record<TypeKey, number>;
 }
 
