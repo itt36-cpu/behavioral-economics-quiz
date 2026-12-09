@@ -39,6 +39,16 @@ export default function CareerHome() {
         </p>
       </section>
 
+      <section className="cr-card">
+        <h2 className="cr-h2">🃏 質問カードで深掘り</h2>
+        <p style={{ marginBottom: "14px" }}>
+          カードを引いて質問に答えると、自分の言葉で「自分らしさ」がたまっていくよ。
+        </p>
+        <Link href="/career/cards" className="cr-btn cr-btn-sub">
+          じぶん発見 質問カードへ
+        </Link>
+      </section>
+
       <CareerTypeList />
     </main>
   );

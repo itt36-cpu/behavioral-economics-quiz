@@ -140,6 +140,16 @@ function ResultContent() {
         </Link>
       </section>
 
+      <section className="cr-card">
+        <h2 className="cr-h2">🃏 もっと自分を知るなら</h2>
+        <p style={{ marginBottom: "14px" }}>
+          タイプがわかったら、次は質問カードで「自分の言葉」を集めてみよう。
+        </p>
+        <Link href="/career/cards" className="cr-btn cr-btn-main">
+          質問カードを引く
+        </Link>
+      </section>
+
       <CareerTypeList />
     </>
   );

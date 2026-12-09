@@ -36,7 +36,7 @@ export default function CareerLayout({ children }: { children: React.ReactNode }
             この診断は、自分を知るためのきっかけ作りです。心理検査ではなく、結果は向き不向きを決めつけるものではありません。
           </p>
           <p className="cr-note" style={{ marginTop: "8px" }}>
-            <Link href="/career">診断トップ</Link>　<Link href="/">行動経済学クイズ</Link>
+            <Link href="/career">診断トップ</Link>　<Link href="/career/cards">質問カード</Link>　<Link href="/">行動経済学クイズ</Link>
           </p>
         </footer>
       </div>
