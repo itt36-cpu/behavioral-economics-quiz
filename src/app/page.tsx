@@ -21,7 +21,13 @@ export default function Home() {
             クイズを始める
           </button>
         </Link>
-        
+
+        <p style={{ marginTop: "24px", fontSize: "14px" }}>
+          <Link href="/career" style={{ color: "var(--text-muted)", textDecoration: "underline" }}>
+            🧭 自分マーケティング診断（自分の性格タイプを知ろう）はこちら
+          </Link>
+        </p>
+
       </div>
     </main>
   );
